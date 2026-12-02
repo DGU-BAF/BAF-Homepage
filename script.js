@@ -544,12 +544,11 @@ function initRecruit(btn) {
       <div class="recruit-actions">
         <section class="recruit-card recruit-card--download">
           <h3><span class="recruit-num">01</span>지원서 다운로드</h3>
-          <p>양식을 내려받아 작성한 뒤 PDF로 저장해 주세요.</p>
           <a class="btn btn--primary btn--sm" href="${esc(R.form.url)}" download="${esc(R.form.name)}">지원서 받기 (.docx)</a>
         </section>
         <section class="recruit-card recruit-card--submit">
           <h3><span class="recruit-num">02</span>지원서 제출하기</h3>
-          <p><strong>${esc(R.file)}</strong> 파일을 첨부해 아래 주소로 보내 주세요.</p>
+          <p><strong>${esc(R.file)}</strong> 파일을 첨부해 제출.</p>
           <p class="recruit-mail">${esc(R.email)}</p>
           <div class="recruit-btns">
             <a class="btn btn--primary btn--sm" href="${esc(`mailto:${R.email}?subject=${encodeURIComponent(R.subject)}`)}">메일로 제출</a>
