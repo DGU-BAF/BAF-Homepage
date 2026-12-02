@@ -544,7 +544,7 @@ function initRecruit(btn) {
       <div class="recruit-actions">
         <section class="recruit-card recruit-card--download">
           <h3><span class="recruit-num">01</span>지원서 다운로드</h3>
-          <a class="btn btn--primary btn--sm" href="${esc(R.form.url)}" download="${esc(R.form.name)}">지원서 받기 (.docx)</a>
+          <a class="btn btn--primary btn--sm" href="${esc(R.form.url)}" download="${esc(R.form.name)}">지원서 다운로드 (.docx)</a>
         </section>
         <section class="recruit-card recruit-card--submit">
           <h3><span class="recruit-num">02</span>지원서 제출하기</h3>
