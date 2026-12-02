@@ -556,8 +556,8 @@ function initRecruit(btn) {
             <button class="btn btn--ghost btn--sm recruit-copy" type="button">주소 복사</button>
           </div>
         </section>
-        <p class="recruit-closing">${esc(R.closing)}</p>
       </div>
+      <p class="recruit-closing">${esc(R.closing)}</p>
     </div>`;
   document.body.appendChild(dlg);
 
