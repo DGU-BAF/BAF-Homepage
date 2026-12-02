@@ -14,6 +14,41 @@ const APPLY = {
   url: ''                   /* 폼 주소 — 비우면 버튼이 비활성 상태가 됩니다 */
 };
 
+/* 신입 모집 팝업
+   — until 까지는 지원 버튼이 label 로 바뀌고, 누르면 아래 내용으로 팝업이 뜹니다.
+     지나면 버튼은 관리자 페이지 '지원 버튼 설정'대로 돌아갑니다.
+   — 다음 모집 때는 이 블록과 지원서 파일(form.url)만 바꾸면 됩니다. */
+const RECRUIT = {
+  label: '20기 지원하기',
+  until: '2026-12-17T23:59:59+09:00',   /* 서류 접수 마감 (한국 시각) */
+  eyebrow: '동국대학교 유일의 빅데이터 분석 학회',   /* 제목 위 작은 글씨 */
+  title: '비어플 20기 신입 학회원 모집',
+  /* 모집 일정 — 팝업 위쪽에 가로 일정표로 보인다 (휴대폰에서는 세로 목록) */
+  schedule: [
+    ['서류 접수', '12/2(수) ~ 12/17(목) 23:59'],
+    ['서류 합격 발표', '12/19(토)'],
+    ['대면 면접', '12/22(화) ~ 12/23(수)'],
+    ['최종 합격 발표', '12/26(토)'],
+    ['신입 교육 OT', '1/9(토) 10:00 ~ 12:00'] ],
+  sections: [
+    { title: '비어플 활동', rows: [
+      ['활동 시간', '매주 토요일 10:00 ~ 12:00'],
+      ['활동 기간', '3학기 (필수 2학기 + 자율 1학기)'],
+      ['활동 구성', '학기 중 프로젝트 / 여름방학 공모전 / 겨울방학 스터디 · 신입 교육'],
+      ['기수 교류', '비어플의 밤 · 선배님 특강'] ] },
+    { title: '지원 안내', rows: [
+      ['지원 자격', '통계학과 재학생 중 남은 학기가 2학기 이상인 학부생'],
+      ['지원 방법', '지원서 양식을 작성해 dgstatbaf@gmail.com으로 제출'],
+      ['제출 파일명', '이름_비어플_20기_지원서.pdf'],
+      ['선발 기준', '데이터 분석에 대한 관심과 열정, 문제 해결 능력'] ] }
+  ],
+  closing: '데이터 분석 경험이 많지 않아도 괜찮습니다. 학회 활동에 필요한 기초는 신입 세션에서 차근차근 배우고, 여러 기수의 학회원들과 함께 성장할 수 있습니다. 데이터 분석에 관심과 열정이 있는 통계학과 학우 여러분의 지원을 기다립니다!',
+  form: { url: 'assets/baf-20th-application.docx?v=1', name: '20기_비어플_지원서_홍길동.docx' },
+  email: 'dgstatbaf@gmail.com',
+  subject: '이름_비어플_20기_지원서',   /* 메일 제목 — 지원자가 '이름'을 자기 이름으로 바꾼다 */
+  file: '이름_비어플_20기_지원서.pdf'
+};
+
 /* 역대 임원진 (about.html #members) */
 const EXECUTIVES = [
   { gen: 1,  years: '2017',      members: [
@@ -365,8 +400,8 @@ function initNav() {
     });
   });
 
-  /* 메뉴 내 링크 클릭 시 닫기 */
-  $$('.nav-sub a, .nav-item:not(.has-sub) > .nav-link').forEach((a) => {
+  /* 메뉴 내 링크(와 모집 팝업을 여는 지원 버튼) 클릭 시 닫기 */
+  $$('.nav-sub a, .nav-item:not(.has-sub) > .nav-link, #applyBtn').forEach((a) => {
     a.addEventListener('click', closeMenu);
   });
 
@@ -436,6 +471,12 @@ async function initApply() {
   const btn = $('#applyBtn');
   if (!btn) return;
 
+  /* 모집 기간에는 관리자 설정 대신 모집 팝업 버튼이 된다 */
+  if (Date.now() <= Date.parse(RECRUIT.until)) {
+    initRecruit(btn);
+    return;
+  }
+
   /* 관리자 페이지에서 저장한 설정을 읽어온다 (실패하면 기본값 유지) */
   const cfg = { ...APPLY };
   let loaded = false;
@@ -473,6 +514,96 @@ async function initApply() {
   link.rel = 'noopener';
   link.textContent = cfg.label;
   btn.replaceWith(link);
+}
+
+/* ------------------------------------------------------------
+   RECRUIT — 신입 모집 팝업 (내용은 위 RECRUIT 데이터)
+   ------------------------------------------------------------ */
+function initRecruit(btn) {
+  const R = RECRUIT;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'recruit';
+  dlg.id = 'recruitDialog';
+  dlg.lang = 'ko';   /* 영어 화면에서도 모집 안내는 한국어 */
+  dlg.setAttribute('aria-labelledby', 'recruitTitle');
+  dlg.innerHTML = `
+    <div class="recruit-head">
+      <p class="eyebrow">${esc(R.eyebrow)}</p>
+      <h2 id="recruitTitle">${esc(R.title)}</h2>
+      <button class="recruit-close" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="recruit-body">
+      <section class="recruit-schedule">
+        <h3>모집 일정</h3>
+        <ol>${R.schedule.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ol>
+      </section>
+      <div class="recruit-info">
+        ${R.sections.map((s) => `
+          <section>
+            <h3>${esc(s.title)}</h3>
+            <dl>${s.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+          </section>`).join('')}
+      </div>
+      <div class="recruit-actions">
+        <section class="recruit-card recruit-card--download">
+          <h3><span class="recruit-num">01</span>지원서 다운로드</h3>
+          <a class="btn btn--primary btn--sm" href="${esc(R.form.url)}" download="${esc(R.form.name)}">지원서 다운로드 (.docx)</a>
+        </section>
+        <section class="recruit-card recruit-card--submit">
+          <h3><span class="recruit-num">02</span>지원서 제출하기</h3>
+          <p><strong>${esc(R.file)}</strong> 파일을 첨부해 제출.</p>
+          <p class="recruit-mail">${esc(R.email)}</p>
+          <div class="recruit-btns">
+            <a class="btn btn--primary btn--sm" href="${esc(`mailto:${R.email}?subject=${encodeURIComponent(R.subject)}`)}">메일로 제출</a>
+            <button class="btn btn--ghost btn--sm recruit-copy" type="button">주소 복사</button>
+          </div>
+        </section>
+      </div>
+      <p class="recruit-closing">${esc(R.closing)}</p>
+    </div>`;
+  document.body.appendChild(dlg);
+
+  /* 회색 '지원 안내' 버튼을 파란 모집 버튼으로 */
+  btn.textContent = IS_EN ? 'Apply Now' : R.label;
+  btn.disabled = false;
+  btn.classList.replace('btn--off', 'btn--primary');
+  btn.setAttribute('aria-haspopup', 'dialog');
+
+  /* 열려 있는 동안 뒤 페이지가 스크롤되지 않게 한다 (style.css 의 html.recruit-open) */
+  btn.addEventListener('click', () => {
+    dlg.showModal();
+    document.documentElement.classList.add('recruit-open');
+  });
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('recruit-open'));
+  $('.recruit-close', dlg).addEventListener('click', () => dlg.close());
+
+  /* 바깥(배경)을 누르면 닫는다. 안에서 글자를 끌다가 바깥에서 놓은 경우는 닫지 않는다 */
+  let downOutside = false;
+  dlg.addEventListener('pointerdown', (e) => { downOutside = e.target === dlg; });
+  dlg.addEventListener('click', (e) => { if (downOutside && e.target === dlg) dlg.close(); });
+
+  /* 주소 복사 — 클립보드를 못 쓰는 브라우저(일부 앱 안 브라우저)에서는
+     주소를 선택해 두고 예전 방식으로 복사한다 (그것도 안 되면 선택된 주소를 직접 복사) */
+  const copy = $('.recruit-copy', dlg);
+  const copied = () => {
+    copy.textContent = '복사됨';
+    setTimeout(() => { copy.textContent = '주소 복사'; }, 2000);
+  };
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(R.email);
+      copied();
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents($('.recruit-mail', dlg));
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      if (document.execCommand('copy')) copied();
+    }
+  });
 }
 
 /* ------------------------------------------------------------
