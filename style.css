@@ -1104,6 +1104,66 @@ html[lang="en"] .mat-item .row-badge{min-width:118px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.is-in{opacity:1;transform:none}
 
+/* ---------- 신입 모집 팝업 (script.js RECRUIT · initRecruit) ---------- */
+html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지가 스크롤되지 않게 */
+.recruit{
+  width:min(1040px,calc(100% - 40px));max-width:none;
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--surface);color:var(--ink-2);box-shadow:0 30px 80px rgba(15,23,32,.28);
+}
+.recruit[open]{display:flex;flex-direction:column;animation:recruitIn .32s var(--ease)}
+@keyframes recruitIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.recruit::backdrop{background:rgba(15,23,32,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.recruit-head{position:relative;flex:none;padding:20px 72px 16px 32px;border-bottom:1px solid var(--line)}
+.recruit-head .eyebrow{margin-bottom:2px;font-size:12.5px;letter-spacing:.04em}
+.recruit-head h2{font-size:clamp(20px,2.2vw,24px);line-height:1.35;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.recruit-close{
+  position:absolute;top:16px;right:18px;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;color:var(--muted);transition:background .2s,color .2s;
+}
+.recruit-close:hover{background:var(--bg-alt);color:var(--ink)}
+.recruit-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* 노트북·데스크톱 화면에서는 스크롤 없이 한 번에 보이는 크기로 잡는다.
+   창이 그보다 낮거나 휴대폰이면 내용이 잘리지 않게 이 안에서 스크롤된다 */
+.recruit-body{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 28px;
+  padding:18px 26px 20px 32px;
+}
+.recruit-info section + section{margin-top:14px}
+.recruit-info h3{margin-bottom:4px;font-size:13px;font-weight:700;color:var(--blue)}
+.recruit-info dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:2px 14px;margin:0;font-size:13.5px;line-height:1.5}
+.recruit-info dt{color:var(--muted)}
+.recruit-info dd{margin:0;color:var(--ink);font-weight:500}
+.recruit-note{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+/* 오른쪽: 위 다운로드, 아래 제출 (제출 카드가 남는 높이를 채워 왼쪽과 아래 끝이 맞는다) */
+.recruit-actions{display:grid;grid-template-rows:auto 1fr;gap:12px}
+.recruit-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  padding:16px 18px;border-radius:var(--r-md);background:var(--bg-alt);border:1px solid var(--line);
+}
+.recruit-num{font-size:11.5px;line-height:1.4;font-weight:700;letter-spacing:.12em;color:var(--blue-2)}
+.recruit-card h3{font-size:17px;line-height:1.35;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.recruit-card p{font-size:13px;line-height:1.55}
+.recruit-card strong{font-weight:600;color:var(--ink)}
+.recruit-card .recruit-mail{font-size:15px;font-weight:600;color:var(--blue);-webkit-user-select:all;user-select:all}
+.recruit-card > .btn{margin-top:6px}
+.recruit-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.recruit-closing{
+  grid-column:1 / -1;margin-top:14px;padding:10px 16px;border-radius:var(--r-sm);
+  background:var(--tint);font-size:13px;line-height:1.6;
+}
+@media (max-width:860px){
+  .recruit{width:calc(100% - 24px);border-radius:var(--r-md)}
+  .recruit-head{padding:18px 60px 14px 20px}
+  .recruit-close{top:10px;right:10px}
+  /* 한 줄로 쌓는다 (minmax(0,…): 긴 메일 주소가 좁은 화면을 옆으로 밀지 않게) */
+  .recruit-body{grid-template-columns:minmax(0,1fr);gap:16px 0;padding:18px 20px 22px}
+  .recruit-actions{grid-template-rows:none}
+  .recruit-closing{margin-top:0}
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
