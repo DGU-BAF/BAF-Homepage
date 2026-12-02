@@ -1136,24 +1136,20 @@ html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지�
 .recruit-info dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:2px 14px;margin:0;font-size:13.5px;line-height:1.5}
 .recruit-info dt{color:var(--muted)}
 .recruit-info dd{margin:0;color:var(--ink);font-weight:500}
-.recruit-note{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
-/* 오른쪽: 위 다운로드, 아래 제출 (제출 카드가 남는 높이를 채워 왼쪽과 아래 끝이 맞는다) */
-.recruit-actions{display:grid;grid-template-rows:auto 1fr;gap:12px}
+/* 오른쪽: 위 다운로드, 가운데 제출, 아래 맺음말 (제출 카드가 남는 높이를 채워 왼쪽과 아래 끝이 맞는다) */
+.recruit-actions{display:grid;grid-template-rows:auto 1fr auto;gap:12px}
 .recruit-card{
   display:flex;flex-direction:column;align-items:flex-start;gap:5px;
   padding:16px 18px;border-radius:var(--r-md);background:var(--bg-alt);border:1px solid var(--line);
 }
-.recruit-num{font-size:11.5px;line-height:1.4;font-weight:700;letter-spacing:.12em;color:var(--blue-2)}
+.recruit-num{margin-right:8px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--blue-2)}
 .recruit-card h3{font-size:17px;line-height:1.35;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .recruit-card p{font-size:13px;line-height:1.55}
 .recruit-card strong{font-weight:600;color:var(--ink)}
 .recruit-card .recruit-mail{font-size:15px;font-weight:600;color:var(--blue);-webkit-user-select:all;user-select:all}
 .recruit-card > .btn{margin-top:6px}
 .recruit-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
-.recruit-closing{
-  grid-column:1 / -1;margin-top:14px;padding:10px 16px;border-radius:var(--r-sm);
-  background:var(--tint);font-size:13px;line-height:1.6;
-}
+.recruit-closing{padding:12px 16px;border-radius:var(--r-md);background:var(--tint);font-size:13px;line-height:1.6}
 @media (max-width:860px){
   .recruit{width:calc(100% - 24px);border-radius:var(--r-md)}
   .recruit-head{padding:18px 60px 14px 20px}
@@ -1161,7 +1157,6 @@ html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지�
   /* 한 줄로 쌓는다 (minmax(0,…): 긴 메일 주소가 좁은 화면을 옆으로 밀지 않게) */
   .recruit-body{grid-template-columns:minmax(0,1fr);gap:16px 0;padding:18px 20px 22px}
   .recruit-actions{grid-template-rows:none}
-  .recruit-closing{margin-top:0}
 }
 
 /* ============================================================

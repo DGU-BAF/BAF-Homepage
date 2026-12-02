@@ -27,8 +27,8 @@ const RECRUIT = {
     { title: '비어플 활동', rows: [
       ['활동 시간', '매주 토요일 10:00 ~ 12:00'],
       ['활동 기간', '3학기 (필수 2학기 + 자율 1학기)'],
-      ['활동 구성', '학기 중 프로젝트 / 여름방학 공모전 / 겨울방학 스터디 · 신입 교육'] ],
-      note: '비어플의 밤과 선배님 특강 등을 통해 기수 간 교류의 자리도 마련하고 있습니다.' },
+      ['활동 구성', '학기 중 프로젝트 / 여름방학 공모전 / 겨울방학 스터디 · 신입 교육'],
+      ['기수 교류', '비어플의 밤 · 선배님 특강'] ] },
     { title: '모집 일정', rows: [
       ['서류 접수', '12/2(수) ~ 12/17(목) 23:59'],
       ['서류 합격 발표', '12/19(토)'],
@@ -539,19 +539,16 @@ function initRecruit(btn) {
           <section>
             <h3>${esc(s.title)}</h3>
             <dl>${s.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-            ${s.note ? `<p class="recruit-note">${esc(s.note)}</p>` : ''}
           </section>`).join('')}
       </div>
       <div class="recruit-actions">
         <section class="recruit-card recruit-card--download">
-          <span class="recruit-num">01</span>
-          <h3>지원서 다운로드</h3>
+          <h3><span class="recruit-num">01</span>지원서 다운로드</h3>
           <p>양식을 내려받아 작성한 뒤 PDF로 저장해 주세요.</p>
           <a class="btn btn--primary btn--sm" href="${esc(R.form.url)}" download="${esc(R.form.name)}">지원서 받기 (.docx)</a>
         </section>
         <section class="recruit-card recruit-card--submit">
-          <span class="recruit-num">02</span>
-          <h3>지원서 제출하기</h3>
+          <h3><span class="recruit-num">02</span>지원서 제출하기</h3>
           <p><strong>${esc(R.file)}</strong> 파일을 첨부해 아래 주소로 보내 주세요.</p>
           <p class="recruit-mail">${esc(R.email)}</p>
           <div class="recruit-btns">
@@ -559,8 +556,8 @@ function initRecruit(btn) {
             <button class="btn btn--ghost btn--sm recruit-copy" type="button">주소 복사</button>
           </div>
         </section>
+        <p class="recruit-closing">${esc(R.closing)}</p>
       </div>
-      <p class="recruit-closing">${esc(R.closing)}</p>
     </div>`;
   document.body.appendChild(dlg);
 
