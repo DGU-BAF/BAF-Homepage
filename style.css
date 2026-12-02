@@ -1137,8 +1137,8 @@ html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지�
 .recruit-info dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:2px 14px;margin:0;font-size:13.5px;line-height:1.5}
 .recruit-info dt{color:var(--muted)}
 .recruit-info dd{margin:0;color:var(--ink);font-weight:500}
-/* 오른쪽: 위 다운로드, 아래 제출 (제출 카드가 남는 높이를 채워 왼쪽과 아래 끝이 맞는다) */
-.recruit-actions{display:grid;grid-template-rows:auto 1fr;gap:12px}
+/* 오른쪽: 위 다운로드, 아래 제출 (카드는 내용 높이만큼 — 늘이면 제출 카드 안에 빈칸이 생긴다) */
+.recruit-actions{display:grid;gap:12px;align-self:start}
 .recruit-card{
   display:flex;flex-direction:column;align-items:flex-start;gap:5px;
   padding:16px 18px;border-radius:var(--r-md);background:var(--bg-alt);border:1px solid var(--line);
@@ -1149,7 +1149,7 @@ html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지�
 .recruit-card strong{font-weight:600;color:var(--ink)}
 .recruit-card .recruit-mail{font-size:15px;font-weight:600;color:var(--blue);-webkit-user-select:all;user-select:all}
 .recruit-card > .btn{margin-top:6px}
-.recruit-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.recruit-btns{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
 .recruit-closing{
   grid-column:1 / -1;margin-top:14px;padding:10px 16px;border-radius:var(--r-sm);
   background:var(--tint);font-size:13px;line-height:1.6;
@@ -1160,7 +1160,6 @@ html.recruit-open body{overflow:hidden}   /* 열려 있는 동안 뒤 페이지�
   .recruit-close{top:10px;right:10px}
   /* 한 줄로 쌓는다 (minmax(0,…): 긴 메일 주소가 좁은 화면을 옆으로 밀지 않게) */
   .recruit-body{grid-template-columns:minmax(0,1fr);gap:16px 0;padding:18px 20px 22px}
-  .recruit-actions{grid-template-rows:none}
   .recruit-closing{margin-top:0}
 }
 
